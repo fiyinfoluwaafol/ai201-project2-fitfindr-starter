@@ -134,6 +134,8 @@ For each tool, describe the specific failure mode you're handling and what the a
 
 Write out what a full user interaction looks like from start to finish — tool call by tool call. Use a specific example query.
 
+FitFindr helps a user discover one resale listing that matches their request, then styles that new piece with items from the user's wardrobe, and finally turns the styled outfit into a short shareable fit card. The agent should call `search_listings` first using the user's item description plus filters like size and max price; if that returns no matches, it should stop and suggest how to broaden or change the search instead of calling `suggest_outfit` with empty input. When a listing is found, the selected listing becomes the `new_item` for `suggest_outfit`, and the resulting outfit suggestion becomes the input for `create_fit_card`; if wardrobe or outfit data is missing, the agent should give a helpful fallback rather than pretending it completed the full flow.
+
 **Example user query:** "I'm looking for a vintage graphic tee under $30. I mostly wear baggy jeans and chunky sneakers. What's out there and how would I style it?"
 
 **Step 1:**
